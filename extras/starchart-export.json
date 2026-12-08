@@ -571,6 +571,9 @@
         "levelOverride": "/Lotus/Levels/1999/Railjack/RJLasXEarthCombined1Poi",
         "enemySpec": "/Lotus/Types/Game/EnemySpecs/Railjack/LasXStadiumSpace"
     },
+    "IceBladeHUB": {
+        "levelOverride": "/Lotus/Levels/IceBlade/TWWMountainPeakHub"
+    },
     "SolNode35": {
         "levelOverride": "/Lotus/Levels/Proc/Corpus/CorpusShipSurvivalRaid",
         "enemySpec": "/Lotus/Types/Game/EnemySpecs/CorpusShipEnemySpecs/CorpusShipSurvivalA",
@@ -2654,6 +2657,9 @@
     "PvpNode4": {
         "levelOverride": "/Lotus/Levels/PVP/GrineerAsteroidDuel01.level",
         "founders": "Praetoriate Naezul RadulfRock sciicers Baelnes RAVENCAT58 zetsu06 Lycoris nago33 evileat Luthanor Rinkira Psyclosarin sarge7045 Td143Cg falith Shikamaru23 MetaMushRoom Nicodemus666 Oleum Rhinothewino Tubroken Mercurius.Geminus Silatuyok HotfixInbound 2Legit4U360YOLOSWAGGA420 KitsuneSHadow annonamouse Lord_Soth zxwarrior Wonglokat"
+    },
+    "PraghasaHUB": {
+        "levelOverride": "/Lotus/Levels/Proc/TauPrologue/QuestPraghasaTauPrologue"
     },
     "SolNode177": {
         "levelOverride": "/Lotus/Levels/Proc/Grineer/GrineerGalleonDisruption",

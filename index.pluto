@@ -375,35 +375,22 @@ end
 -- TODO: All of these should be in some export as otherwise they are somewhat useless
 local name_to_storeitem_map = {
 	["Legendary Core":lower()] = "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
-
-	["Mod Drop Chance Booster":lower()] = "/Lotus/Types/StoreItems/Boosters/ModDropChanceBoosterStoreItem",
-	["Affinity Booster":lower()] = "/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem",
-	["Resource Drop Chance Booster":lower()] = "/Lotus/Types/StoreItems/Boosters/ResourceDropChanceBoosterStoreItem",
-
 	["Encrypted Journal Fragment":lower()] = "/Lotus/StoreItems/Types/Lore/Fragments/GrineerGhoulFragments/GhoulFragmentRewards",
-
-	["Exilus Adapter Blueprint":lower()] = "/Lotus/StoreItems/Types/Recipes/Components/UtilityUnlockerBlueprint",
-
 	["H-09 Apex Turret Sumdali":lower()] = "/Lotus/StoreItems/Upgrades/Skins/Liset/1999TankHoodOrnament",
 
-	-- Keep in sync with creditBundles
-	["1,500 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/1500Credits",
-	["2,000 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/2000Credits",
-	["2,500 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/2500Credits",
-	["3,000 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/3000Credits",
-	["4,000 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/4000Credits",
-	["5,000 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/5000Credits",
-	["7,500 Credits Cache":lower()]    = "/Lotus/StoreItems/Types/PickUps/Credits/7500Credits",
-	["10,000 Credits Cache":lower()]   = "/Lotus/StoreItems/Types/PickUps/Credits/10000Credits",
-	["15,000 Credits":lower()]         = "/Lotus/StoreItems/Types/StoreItems/CreditBundles/Zariman/TableACreditsCommon",
-	["30,000 Credits":lower()]         = "/Lotus/StoreItems/Types/StoreItems/CreditBundles/Zariman/TableACreditsUncommon",
-	["105,000 Credits Cache":lower()] = "/Lotus/StoreItems/Types/PickUps/Credits/CorpusArenaCreditRewards/CorpusArenaRewardOneHard",
+	["Exilus Adapter Blueprint":lower()] = "/Lotus/StoreItems/Types/Recipes/Components/UtilityUnlockerBlueprint", -- "Exilus Warframe Adapter"
+	["105,000 Credits Cache":lower()] = "/Lotus/StoreItems/Types/PickUps/Credits/CorpusArenaCreditRewards/CorpusArenaRewardOneHard", -- "Return: <CREDITS>105,000"
 	["175,000 Credits Cache":lower()] = "/Lotus/StoreItems/Types/PickUps/Credits/CorpusArenaCreditRewards/CorpusArenaRewardTwoHard",
 	["250,000 Credits Cache":lower()] = "/Lotus/StoreItems/Types/PickUps/Credits/CorpusArenaCreditRewards/CorpusArenaRewardThreeHard",
-	["5,000 Höllars Cache":lower()]   = "/Lotus/StoreItems/Types/PickUps/Credits/5000Hollars",
-	["7,500 Höllars Cache":lower()]   = "/Lotus/StoreItems/Types/PickUps/Credits/7500Hollars",
-	["10,000 Höllars Cache":lower()]   = "/Lotus/StoreItems/Types/PickUps/Credits/10000Hollars",
+
+	["15,000 Credits":lower()] = "/Lotus/StoreItems/Types/StoreItems/CreditBundles/Zariman/TableACreditsCommon",
 }
+for io.listdir(PACKAGES_BIN_BASE .. "/Lotus/Types/StoreItems/Boosters") as file do
+	local path = file:sub(#PACKAGES_BIN_BASE + 1, -6):replace("\\", "/")
+	if name := languages_bin_dicts.en[obj_find_property(path, "LocalizeTag")] then
+		name_to_storeitem_map[name:lower()] ??= path
+	end
+end
 
 local function export_email(path, raw)
 	local email = {
@@ -647,7 +634,30 @@ end
 
 print "Processing ExportFlavour..."
 do
-	local palettes = json.decode(io.contents("extras/palettes.json")).data.allPalettes.nodes -- stolen from https://polychrome.seldszar.fr/ (modified: "Satured" -> "Saturated")
+	local legacy_palettes = {
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerBastilleItem"] = true, -- Bastille
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerDaybreakItemA"] = true, -- Daybreak
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerDefaultsItemA"] = true, -- Tenno
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerEasterItemA"] = true, -- Easter
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerFireItemA"] = true, -- Fire
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerGrineerItemA"] = true, -- Grineer
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerHalloweenItemA"] = true, -- Halloween
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerIceItemA"] = true, -- Ice
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerInfestedItemA"] = true, -- Infested
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItem"] = true, -- Classic
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItemB"] = true, -- Classic Saturated
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItemC"] = true, -- Storm
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItemD"] = true, -- Color Picker D
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerPS4ItemA"] = true, -- PSIV
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerRWBItem"] = true, -- Red/white/blue
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerShamrockItem"] = true, -- Shamrock
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerTwilightItemA"] = true, -- Twilight
+		["/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerValItemA"] = true, -- Valentine
+		["/Lotus/Types/StoreItems/SuitCustomizations/NinjaColourPickerItem"] = true, -- Smoke
+	}
+	local function to_legacy_channel(c)
+		return math.floor(255 * (c / 255) ^ (1 / 2.2) + 0.5)
+	end
 	for LANGS as lang do
 		local ExportFlavour = io.contents(PE_BASE .. "/ExportFlavour_" .. lang .. ".json") |> json.decode|json.withorder|
 		for ExportFlavour.ExportFlavour as item do
@@ -676,17 +686,15 @@ do
 					item.excludeFromMarket = true
 				end
 
-				if item.hexColours and lang == "en" then
-					local name_en = dicts.en[item.name]
-					if palette := palettes:find(|x| -> x.options and x.options.legacy and x.name == name_en) then
-						item.__order:insert("legacyColours")
-						item.legacyColours = {}
-						for palette.colors as colour do
-							local r = (colour >> 16) & 0xff
-							local g = (colour >> 8) & 0xff
-							local b = colour & 0xff
-							item.legacyColours:insert(format_colour(r, g, b))
-						end
+				if item.hexColours and legacy_palettes[item.uniqueName] then
+					item.__order:insert("legacyColours")
+					item.legacyColours = {}
+					for item.hexColours as colour do
+						local value = tonumber(colour.value)
+						local r = to_legacy_channel((value >> 16) & 0xff)
+						local g = to_legacy_channel((value >> 8) & 0xff)
+						local b = to_legacy_channel(value & 0xff)
+						item.legacyColours:insert(format_colour(r, g, b))
 					end
 				end
 
@@ -1542,6 +1550,7 @@ do
 							case "SolNode714" -> "/Lotus/Language/Entrati/SolarMapEntratiLabsShortcut"
 							case "CetusHub4" -> "/Lotus/Language/Locations/CetusHub"
 							case "SolarisUnitedHub1" -> "/Lotus/Language/Locations/SolarisUnitedHub"
+							case "SaturnHUB" -> "/Lotus/Language/Locations/RelayStationSaturn" -- "Kronia Relay" is also /Lotus/Language/TauMafia/KroniaRelayTitle
 							case "PvpNode0" -> "/Lotus/Language/Locations/ConclaveCTF"
 							case "PvpNode9" -> "/Lotus/Language/Locations/ConclaveTDM"
 							case "PvpNode10" -> "/Lotus/Language/Locations/ConclaveDM"
@@ -1881,7 +1890,6 @@ end
 
 print "Processing ExportResources..."
 do
-	local resource_supplementals = io.contents("extras/resource-supplementals.json") |> json.decode|json.withorder|
 	for LANGS as lang do
 		local ExportResources = io.contents(PE_BASE .. "/ExportResources_" .. lang .. ".json") |> json.decode|json.withorder|
 		for ExportResources.ExportResources as item do
@@ -1976,9 +1984,16 @@ do
 				item.__order:insert("purchaseQuantity")
 				item.purchaseQuantity = obj_find_property(item.uniqueName, "PurchaseQuantity")
 
-				if pickupQuantity := resource_supplementals[item.uniqueName] then
-					item.__order:insert("pickupQuantity")
-					item.pickupQuantity = pickupQuantity
+				if Amount := obj_find_property(item.uniqueName, "Amount") then
+					local [minValue, maxValue] = Amount
+					if not (minValue == maxValue and (minValue == 0 or minValue == 1)) then
+						item.__order:insert("pickupQuantity")
+						item.pickupQuantity = {
+							__order = { "minValue", "maxValue" },
+							minValue = minValue,
+							maxValue = maxValue,
+						}
+					end
 				end
 
 				if name_en := dicts.en[item.name] then
@@ -3632,6 +3647,7 @@ do
 		if obj.data.LocalizeDescTag then
 			import_from_languages_bin(obj.data.LocalizeDescTag)
 		end
+		name_to_storeitem_map[languages_bin_dicts.en[obj.data.LocalizeTag]:lower()] ??= to_storeitem(path)
 	end
 	write_data_file("ExportCreditBundles.json", ExportCreditBundles)
 end
