@@ -2233,6 +2233,11 @@ do
 								sub.locTag = UpgradeEntries[i].Upgrades[j].Schema.LocTag
 								import_from_languages_bin(sub.locTag)
 							end
+							local Schema = UpgradeEntries[i].Upgrades[j].Schema
+							if not sub.reverseValueSymbol and (Schema.ReverseValueSymbol == 1 or Schema.LocKeyWordScript?.Function == "CapAmmoEfficiencyDisplayRivensDescriptionInfo") then
+								sub.__order:insert("reverseValueSymbol")
+								sub.reverseValueSymbol = true
+							end
 						end
 					end
 					if MergeOptions := obj_find_property(upgrade.uniqueName, "MergeOptions") then
