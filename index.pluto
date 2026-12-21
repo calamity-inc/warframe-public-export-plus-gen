@@ -2226,6 +2226,10 @@ do
 							entry.__order:insert(orderIndex, "curseRestrictions") ++orderIndex
 							entry.curseRestrictions = UpgradeEntries[i].CurseRestrictions
 						end
+						if #UpgradeEntries[i].CompatibilityTags ~= 0 then
+							entry.__order:insert(orderIndex, "compatibilityTags") ++orderIndex
+							entry.compatibilityTags = UpgradeEntries[i].CompatibilityTags
+						end
 						for j, sub in entry.upgradeValues do
 							if sub.locTag then
 								assert(UpgradeEntries[i].Upgrades[j].Schema.LocTag, upgrade.uniqueName)
