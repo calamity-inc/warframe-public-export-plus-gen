@@ -5071,7 +5071,7 @@ do
 						item.purchaseLimit = rawItem.PurchaseQuantityLimit or 1
 						assert(rawItem.AllowMultipurchase or item.purchaseLimit == 1)
 					end
-					if rawItem.Affiliation ~= "" and (rawItem.MinAffiliationRank ~= 0 or rawItem.ReductionPerPositiveRank ~= 0 or rawItem.IncreasePerNegativeRank ~= 0) then
+					if rawItem.Affiliation ~= "" then
 						item.__order:insert("syndicate")
 						item.syndicate = {
 							__order = { "tag", "minRank", "standingCost", "reductionPerPositiveRank", "increasePerNegativeRank" },
